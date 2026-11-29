@@ -1,0 +1,40 @@
+# Binaries
+neonops
+
+# Build output
+*.o
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Temp
+tmp/
+
+# Freebuff
+.freebuff/
+
+# Local dev scripts (not for production)
+build.sh
+run.sh
+
+# Local dev binary
+server
+
+# Empty placeholder files (not real code)
+internal/
+static.go
+
+# Freebuff
+.freebuff/

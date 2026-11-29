@@ -1,0 +1,26 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "file": "/web/index.html"
+    },
+    {
+      "path": "/web/",
+      "directory": "/web/"
+    },
+    {
+      "pattern": "^/api/",
+      "handler": "api"
+    },
+    {
+      "path": "/livez",
+      "handler": "livez"
+    },
+    {
+      "path": "/healthz",
+      "handler": "healthz"
+    }
+  ],
+  "fallback": "/web/index.html",
+  "platform": "generic-container"
+}

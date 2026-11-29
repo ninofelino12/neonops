@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeonOps — Data Command Center</title>
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="wordmark">NEONOPS</div>
+      <div class="wordmark-subtitle">Data Command Center</div>
+
+      <div class="connection-status" id="connectionStatus">
+        <div class="status-beacon unconnected" id="statusBeacon"></div>
+        <div>
+          <div class="status-label">Connection</div>
+          <div class="status-value" id="statusValue">Not configured</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item active" data-page="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+          </svg>
+          <span>Overview</span>
+        </a>
+        <a class="nav-item" data-page="tables">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+          </svg>
+          <span>Tables</span>
+        </a>
+        <a class="nav-item" data-page="query">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14,2 14,8 20,8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10,9 9,9 8,9" />
+          </svg>
+          <span>Query Console</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        PostgreSQL / Neon
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Header -->
+      <header class="header">
+        <div class="breadcrumb">
+          <span>Workspace</span>
+          <span class="breadcrumb-arrow">/</span>
+          <span id="breadcrumbPage">Overview</span>
+        </div>
+        <h1 class="page-title" id="pageTitle">Overview</h1>
+        <div class="header-actions">
+          <button class="btn btn-icon" id="refreshBtn" title="Refresh">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23,4 23,15 17,15" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.94" />
+            </svg>
+          </button>
+          <button class="btn" id="openQueryConsole">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16,18 22,12 16,6" />
+              <line x1="12" y1="18" x2="12" y2="6" />
+            </svg>
+            SQL Console
+          </button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="content" id="content">
+        <!-- Dynamic content rendered here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Row Editor Modal -->
+  <div id="rowEditorModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="rowEditorTitle">Edit Row</h3>
+        <button class="modal-close" onclick="closeRowEditor()">&times;</button>
+      </div>
+      <div class="modal-body" id="rowEditorBody"></div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeRowEditor()">Cancel</button>
+        <button class="btn btn-primary" id="rowEditorSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="deleteConfirmModal" class="modal-overlay" style="display:none;">
+    <div class="modal" style="width:420px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Konfirmasi Hapus</h3>
+        <button class="modal-close" onclick="closeDeleteConfirm()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-dialog">
+          <svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <h4 class="confirm-title">Hapus baris ini?</h4>
+          <p class="confirm-desc" id="deleteConfirmDesc">Tindakan ini tidak dapat dibatalkan.</p>
+          <div class="confirm-actions">
+            <button class="btn" onclick="closeDeleteConfirm()">Batal</button>
+            <button class="btn btn-danger" id="deleteConfirmBtn">Hapus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>
